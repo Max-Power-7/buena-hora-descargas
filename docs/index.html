@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es" data-tema="dia">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Buena Hora · Comer a su hora también alimenta</title>
+        <meta name="description" content="Buena Hora calcula tus horarios de desayuno, almuerzo y cena según tu sueño, te avisa a tu hora y te muestra, con estudios, qué puede pasar si comer tarde se vuelve costumbre. Gratis, sin cuenta y sin internet, para Android." />
+        <meta name="theme-color" content="#bfe3f2" />
+        <link rel="canonical" href="https://max-power-7.github.io/buena-hora-descargas/" />
+        <link rel="icon" href="/buena-hora-descargas/imagenes/icono.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/buena-hora-descargas/imagenes/icono-180.png" />
+
+        <!-- Vista previa al compartir (en el HTML inicial: los rastreadores no ejecutan JavaScript). -->
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Buena Hora" />
+        <meta property="og:locale" content="es_LA" />
+        <meta property="og:title" content="Buena Hora: Comer a su hora también alimenta" />
+        <meta property="og:description" content="Buena Hora calcula tus horarios de desayuno, almuerzo y cena según tu sueño, te avisa a tu hora y te muestra, con estudios, qué puede pasar si comer tarde se vuelve costumbre. Gratis, sin cuenta y sin internet, para Android." />
+        <meta property="og:url" content="https://max-power-7.github.io/buena-hora-descargas/" />
+        <meta property="og:image" content="https://max-power-7.github.io/buena-hora-descargas/imagenes/og.jpg" />
+        <meta property="og:image:secure_url" content="https://max-power-7.github.io/buena-hora-descargas/imagenes/og.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+            property="og:image:alt"
+            content="El reloj de 24 horas de Buena Hora, con los tramos de desayuno, almuerzo y cena, sobre un cielo de amanecer" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Buena Hora: Comer a su hora también alimenta" />
+        <meta name="twitter:description" content="Buena Hora calcula tus horarios de desayuno, almuerzo y cena según tu sueño, te avisa a tu hora y te muestra, con estudios, qué puede pasar si comer tarde se vuelve costumbre. Gratis, sin cuenta y sin internet, para Android." />
+        <meta name="twitter:image" content="https://max-power-7.github.io/buena-hora-descargas/imagenes/og.jpg" />
+        <meta
+            name="twitter:image:alt"
+            content="El reloj de 24 horas de Buena Hora, con los tramos de desayuno, almuerzo y cena, sobre un cielo de amanecer" />
+
+        <link rel="preload" href="/buena-hora-descargas/fuentes/Fraunces-SemiBold.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="/buena-hora-descargas/fuentes/Manrope-Regular.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="stylesheet" href="/buena-hora-descargas/landing.css?v=194c12b5" />
+        <!-- Fija el cielo (de día o de noche) antes de pintar, para que no parpadee. -->
+        <script src="/buena-hora-descargas/tema.js?v=194c12b5"></script>
+        <script type="module" src="/buena-hora-descargas/landing.js?v=194c12b5"></script>
+        <script type="module" src="/buena-hora-descargas/vida.js?v=194c12b5"></script>
+    </head>
+    <body>
+        <a class="saltar" href="#contenido">Ir al contenido</a>
+
+        <!-- El cielo de la página: de adorno. vida.js lo hace avanzar de la mañana a la noche con el recorrido. -->
+        <div class="cielo" aria-hidden="true">
+            <div class="cielo__estrellas" id="estrellas"></div>
+            <div class="cielo__astro cielo__astro--sol" id="sol"></div>
+            <div class="cielo__astro cielo__astro--luna" id="luna"></div>
+            <div class="cielo__nube cielo__nube--1"></div>
+            <div class="cielo__nube cielo__nube--2"></div>
+            <div class="cielo__nube cielo__nube--3"></div>
+            <svg class="cielo__cerros" viewBox="0 0 1200 200" preserveAspectRatio="none">
+                <path
+                    class="cielo__cerro cielo__cerro--lejos"
+                    d="M0 200V120l90-50 70 40 110-80 90 70 80-40 120 60 100-90 90 70 110-50 100 60 110-70 130 80v100z" />
+                <path
+                    class="cielo__cerro cielo__cerro--cerca"
+                    d="M0 200v-50l140-40 120 50 150-70 130 60 160-50 140 60 150-60 210 70v80z" />
+            </svg>
+        </div>
+
+        <header class="barra">
+            <a class="barra__marca" href="/buena-hora-descargas/">
+                <img src="/buena-hora-descargas/imagenes/icono.svg" alt="" width="34" height="34" />
+                <span>Buena Hora</span>
+            </a>
+            <nav class="barra__menu" aria-label="Secciones">
+                <a href="#reloj">El reloj</a>
+                <a href="#plazos">La evidencia</a>
+                <a href="#familia">La familia</a>
+                <a href="#privacidad">Sin internet</a>
+            </nav>
+            <div class="barra__lado">
+                <!-- La hora por la que va la página y lo que la app diría a esa hora. Lo rellena vida.js. -->
+                <p class="hora-pagina" id="hora-pagina" data-nivel="bien" aria-hidden="true" hidden>
+                    <span class="hora-pagina__punto"></span>
+                    <span class="hora-pagina__hora" id="hora-pagina-hora">06:30</span>
+                    <span class="hora-pagina__texto" id="hora-pagina-texto"></span>
+                </p>
+                <button type="button" class="boton-cielo" id="boton-cielo" hidden>Cielo: sigue el recorrido</button>
+                <a class="boton boton--chico" href="#descargar">Descargar</a>
+            </div>
+        </header>
+
+        <main id="contenido">
+            <!-- ───────── Portada: amanece ───────── -->
+            <section class="portada" data-hora="7.5">
+                <div class="portada__texto">
+                    <p class="ceja">App para Android · gratis · sin internet</p>
+                    <h1 class="portada__titulo" id="titulo">Comer a su hora también alimenta</h1>
+                    <p class="portada__bajada">
+                        Buena Hora calcula tus horarios de desayuno, almuerzo y cena según tu sueño, te avisa cuando
+                        llega la hora y te muestra, con estudios, qué puede pasar si comer tarde se vuelve costumbre.
+                    </p>
+                    <div class="portada__botones">
+                        <a class="boton boton--grande" href="https://github.com/Max-Power-7/buena-hora-descargas/releases/download/v0.1.1/BuenaHora-0.1.1.apk">
+                            <span class="boton__sol" aria-hidden="true"></span>
+                            Descargar para Android
+                        </a>
+                        <a class="boton boton--claro" href="#reloj">Mover la aguja</a>
+                    </div>
+                    <p class="portada__datos">
+                        Versión 0.1.1 · 17 MB · Android 7.0 o superior
+                    </p>
+                </div>
+                <div class="portada__telefono">
+                    <div class="telefono" id="telefono-portada">
+                        <img
+                            src="/buena-hora-descargas/imagenes/app-hoy.jpg"
+                            width="620"
+                            height="1377"
+                            alt="Pantalla principal de Buena Hora: un reloj de 24 horas con los tramos de desayuno, almuerzo y cena, y el mensaje «Buena hora para almorzar»" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- ───────── Así funciona: la mañana ───────── -->
+            <section class="bloque" id="como" data-hora="9" aria-labelledby="titulo-como">
+                <p class="ceja">Así funciona</p>
+                <h2 id="titulo-como">Tres cosas y nada más</h2>
+                <ol class="pasos">
+                    <li class="paso" data-aparece>
+                        <span class="paso__reloj" data-aguja="7" aria-hidden="true"><span></span></span>
+                        <h3>Le cuentas cuándo duermes</h3>
+                        <p>
+                            A qué hora despiertas y a qué hora te acuestas. Con eso calcula tus tramos de desayuno,
+                            almuerzo y cena. No pide cuenta ni correo.
+                        </p>
+                    </li>
+                    <li class="paso" data-aparece>
+                        <span class="paso__reloj" data-aguja="13" aria-hidden="true"><span></span></span>
+                        <h3>Anotas con un toque</h3>
+                        <p>
+                            Un toque guarda la comida con la hora de ese momento. Si quieres, agregas qué comiste; no
+                            hace falta para nada de lo demás.
+                        </p>
+                    </li>
+                    <li class="paso" data-aparece>
+                        <span class="paso__reloj" data-aguja="19" aria-hidden="true"><span></span></span>
+                        <h3>Te avisa y te muestra tu semana</h3>
+                        <p>
+                            Un aviso cuando se acerca cada comida, y un resumen semanal que propone un solo cambio: es
+                            más fácil sostener uno.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- ───────── El reloj: mediodía ───────── -->
+            <section class="bloque reloj" id="reloj" data-hora="13" aria-labelledby="titulo-reloj">
+                <div class="reloj__intro">
+                    <p class="ceja">Pruébalo aquí mismo</p>
+                    <h2 id="titulo-reloj">Mueve la aguja</h2>
+                    <p>
+                        Este es el reloj de la app: el mediodía arriba y la medianoche abajo. Arrastra el sol hasta
+                        cualquier hora y pregúntale lo mismo que le preguntarías a la app.
+                    </p>
+                    <fieldset class="fichas" id="ejemplos">
+                        <legend>¿Cómo es el día?</legend>
+                        <label class="ficha"
+                            ><input type="radio" name="ejemplo" value="dia" checked /><span
+                                >Despierta a las 7:00</span
+                            ></label
+                        >
+                        <label class="ficha"
+                            ><input type="radio" name="ejemplo" value="madruga" /><span>Madruga a las 5:00</span></label
+                        >
+                        <label class="ficha"
+                            ><input type="radio" name="ejemplo" value="noche" /><span>Trabaja de noche</span></label
+                        >
+                    </fieldset>
+                </div>
+
+                <div class="reloj__lado">
+                    <div class="reloj__esfera" id="reloj-esfera">
+                        <svg
+                            id="reloj-svg"
+                            viewBox="0 0 400 400"
+                            role="group"
+                            aria-label="Reloj de 24 horas del día de ejemplo"></svg>
+                        <div class="reloj__centro">
+                            <p class="reloj__hora" id="reloj-hora">13:10</p>
+                            <p class="reloj__respuesta" id="reloj-respuesta" data-nivel="bien">
+                                Buena hora para almorzar
+                            </p>
+                        </div>
+                        <noscript>
+                            <p class="nota">El reloj necesita JavaScript. Sin él, así se ve una respuesta de la app:</p>
+                            <img
+                                src="/buena-hora-descargas/imagenes/app-consecuencias.jpg"
+                                width="620"
+                                height="1377"
+                                alt="Respuesta de la app a una cena muy cerca de la hora de dormir, con sus consecuencias y fuentes" />
+                        </noscript>
+                    </div>
+                    <ul class="leyenda">
+                        <li>
+                            <span class="leyenda__color leyenda__color--cielo"></span>Celeste: tramo recomendado de cada
+                            comida
+                        </li>
+                        <li>
+                            <span class="leyenda__color leyenda__color--sol"></span>Ámbar: últimas 3 horas antes de
+                            dormir
+                        </li>
+                        <li>
+                            <span class="leyenda__color leyenda__color--alerta"></span>Terracota: últimas 2 horas antes
+                            de dormir
+                        </li>
+                        <li><span class="leyenda__color leyenda__color--noche"></span>Azul noche: horas de sueño</li>
+                    </ul>
+                </div>
+
+                <div class="reloj__panel">
+                    <p class="reloj__detalle" id="reloj-detalle"></p>
+                    <p class="reloj__pregunta" id="pregunta">¿Y si como a esta hora?</p>
+                    <div class="fichas" role="group" aria-labelledby="pregunta" id="comidas">
+                        <button type="button" class="ficha ficha--boton" data-comida="desayuno" aria-pressed="false">
+                            Desayuno
+                        </button>
+                        <button type="button" class="ficha ficha--boton" data-comida="almuerzo" aria-pressed="false">
+                            Almuerzo
+                        </button>
+                        <button type="button" class="ficha ficha--boton" data-comida="cena" aria-pressed="false">
+                            Cena
+                        </button>
+                    </div>
+                    <p class="atajos" id="atajos" hidden>
+                        O prueba:
+                        <button type="button" class="atajo" data-comida="cena" data-despierto="930">
+                            cenar a las 22:30
+                        </button>
+                        <button type="button" class="atajo" data-comida="almuerzo" data-despierto="540">
+                            almorzar a las 16:00
+                        </button>
+                        <button type="button" class="atajo" data-comida="desayuno" data-despierto="60">
+                            desayunar a las 8:00
+                        </button>
+                    </p>
+                    <div class="veredicto" id="veredicto"></div>
+                    <p class="nota">
+                        Las respuestas son las del motor de la app para tres días de ejemplo. En tu teléfono se calculan
+                        con tu propio horario.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ───────── La evidencia: la tarde ───────── -->
+            <section class="bloque plazos" id="plazos" data-hora="16" aria-labelledby="titulo-plazos">
+                <div class="plazos__texto">
+                    <p class="ceja">La evidencia</p>
+                    <h2 id="titulo-plazos">Cada aviso dice cuándo se nota y qué tan seguro es</h2>
+                    <p>
+                        La app no asusta ni promete. Cuando una hora no conviene, muestra qué puede pasar si se vuelve
+                        costumbre, separado en tres plazos, y al lado qué tan firme es el estudio que lo respalda. Cada
+                        frase lleva el enlace a su fuente.
+                    </p>
+                    <p class="plazos__cifras">
+                        <strong>13</strong> reglas · <strong>39</strong> estudios y guías,
+                        cada uno con su enlace
+                    </p>
+                </div>
+
+                <div class="plazos__ejemplo">
+                    <p class="nota">Un ejemplo tal como lo muestra la app:</p>
+                    <h3>Cenar cerca de la hora de dormir</h3>
+                    <p class="plazos__que">Comer cuando faltan menos de 3 horas para acostarse.</p>
+                    <div class="linea" id="linea">
+                        <span class="linea__trazo" aria-hidden="true"><span id="linea-avance"></span></span>
+                        <ul class="consecuencias consecuencias--linea">
+                            <li class="consecuencia" data-plazo="corto"><p class="consecuencia__sellos"><span class="sello sello--plazo">Corto plazo · horas o días</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Acostarse con el estómago lleno favorece el reflujo y la acidez: la guía de gastroenterología de Estados Unidos sugiere no comer en las 2 a 3 horas previas a acostarse.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.14309/ajg.0000000000001538" target="_blank" rel="noopener noreferrer" title="ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease">Katz y cols. (Colegio Americano de Gastroenterología), 2022 · Guía o consenso</a></li><li><a href="https://doi.org/10.1111/j.1572-0241.2005.00354.x" target="_blank" rel="noopener noreferrer" title="Association between dinner-to-bed time and gastro-esophageal reflux disease">Fujiwara y cols., 2005 · Estudio de casos y controles</a></li></ul></li><li class="consecuencia" data-plazo="mediano"><p class="consecuencia__sellos"><span class="sello sello--plazo">Mediano plazo · semanas o meses</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Comer lo mismo pero 4 horas más tarde aumentó el hambre y redujo el gasto de energía del día en unas 59 kcal (ensayo con 16 personas).</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1016/j.cmet.2022.09.007" target="_blank" rel="noopener noreferrer" title="Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity">Vujović y cols., 2022 · Ensayo con personas</a></li></ul></li><li class="consecuencia" data-plazo="largo"><p class="consecuencia__sellos"><span class="sello sello--plazo">Largo plazo · años</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Comer tarde de forma habitual se asoció con 17 % más riesgo de obesidad en adultos (8 estudios).</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1093/nutrit/nuag087" target="_blank" rel="noopener noreferrer" title="Late Eating and Obesity: A Meta-Analysis of Observational Studies">Park y cols., 2026 · Metaanálisis</a></li></ul></li>
+                        </ul>
+                    </div>
+                    <p class="consejo">Adelanta la cena para dejar 3 horas antes de dormir. Si un día no se puede, que sea ligera.</p>
+                </div>
+
+                <div class="firmezas">
+                    <h3>Cómo leer la evidencia</h3>
+                    <dl>
+                        <div data-aparece>
+                            <dt><span class="sello sello--solida">Evidencia sólida</span></dt>
+                            <dd>Guías de organismos de salud o muchos estudios juntos que coinciden.</dd>
+                        </div>
+                        <div data-aparece>
+                            <dt><span class="sello sello--moderada">Evidencia moderada</span></dt>
+                            <dd>Ensayos pequeños o seguimientos grandes: orienta, pero el efecto suele ser modesto.</dd>
+                        </div>
+                        <div data-aparece>
+                            <dt><span class="sello sello--inicial">Evidencia inicial</span></dt>
+                            <dd>Pocos estudios o de un solo momento. Es una pista, no una certeza.</dd>
+                        </div>
+                        <div data-aparece>
+                            <dt><span class="sello sello--sinDatos">Sin evidencia suficiente</span></dt>
+                            <dd>Nadie lo ha medido bien todavía. La app lo dice en vez de inventar.</dd>
+                        </div>
+                    </dl>
+                    <p class="nota">
+                        Asociación no es causa: cuando un estudio solo observa a la gente, la app escribe «se asoció
+                        con», nunca «causa».
+                    </p>
+                </div>
+            </section>
+
+            <!-- ───────── La familia: atardece ───────── -->
+            <section class="bloque familia" id="familia" data-hora="18.75" aria-labelledby="titulo-familia">
+                <div class="familia__texto">
+                    <p class="ceja">La familia</p>
+                    <h2 id="titulo-familia">Un teléfono, toda la familia</h2>
+                    <p>
+                        Cada teléfono admite varios perfiles. Desde los 15 años cada quien lleva el suyo; a los menores
+                        de 15 los lleva un adulto desde su propio perfil. Y la app no le habla igual a cada edad.
+                    </p>
+                    <p class="nota">El mismo caso para los tres: Cenar cerca de la hora de dormir.</p>
+                    <div class="edades" role="tablist" aria-label="Edad del perfil" id="edades">
+                        <button
+                            type="button"
+                            role="tab"
+                            class="edad"
+                            id="edad-adulto"
+                            aria-controls="panel-adulto"
+                            aria-selected="true">
+                            <span class="edad__inicial" aria-hidden="true">R</span>Adulto
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            class="edad"
+                            id="edad-joven"
+                            aria-controls="panel-joven"
+                            aria-selected="false"
+                            tabindex="-1">
+                            <span class="edad__inicial edad__inicial--joven" aria-hidden="true">D</span>De 15 a 17 años
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            class="edad"
+                            id="edad-nino"
+                            aria-controls="panel-nino"
+                            aria-selected="false"
+                            tabindex="-1">
+                            <span class="edad__inicial edad__inicial--nino" aria-hidden="true">M</span>Menor de 15
+                        </button>
+                    </div>
+                </div>
+
+                <div class="familia__paneles">
+                    <div
+                        class="panel-edad"
+                        role="tabpanel"
+                        id="panel-adulto"
+                        aria-labelledby="edad-adulto"
+                        tabindex="0">
+                        <p class="panel-edad__que">
+                            Ve las consecuencias a corto, mediano y largo plazo, cada una con su fuente.
+                        </p>
+                        <ul class="consecuencias"><li class="consecuencia" data-plazo="corto"><p class="consecuencia__sellos"><span class="sello sello--plazo">Corto plazo · horas o días</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Acostarse con el estómago lleno favorece el reflujo y la acidez: la guía de gastroenterología de Estados Unidos sugiere no comer en las 2 a 3 horas previas a acostarse.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.14309/ajg.0000000000001538" target="_blank" rel="noopener noreferrer" title="ACG Clinical Guideline for the Diagnosis and Management of Gastroesophageal Reflux Disease">Katz y cols. (Colegio Americano de Gastroenterología), 2022 · Guía o consenso</a></li><li><a href="https://doi.org/10.1111/j.1572-0241.2005.00354.x" target="_blank" rel="noopener noreferrer" title="Association between dinner-to-bed time and gastro-esophageal reflux disease">Fujiwara y cols., 2005 · Estudio de casos y controles</a></li></ul></li><li class="consecuencia" data-plazo="corto"><p class="consecuencia__sellos"><span class="sello sello--plazo">Corto plazo · horas o días</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Cenar a las 22:00 en vez de a las 18:00 dejó la glucosa más alta en la noche y redujo la grasa de la cena que el cuerpo quemó (ensayo con 20 personas sanas).</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1210/clinem/dgaa354" target="_blank" rel="noopener noreferrer" title="Metabolic Effects of Late Dinner in Healthy Volunteers—A Randomized Crossover Clinical Trial">Gu y cols., 2020 · Ensayo con personas</a></li></ul></li><li class="consecuencia" data-plazo="corto"><p class="consecuencia__sellos"><span class="sello sello--plazo">Corto plazo · horas o días</span><span class="sello sello--inicial">Evidencia inicial</span></p><p class="consecuencia__texto">Comer o beber en la hora previa a acostarse se asoció con el doble de probabilidad de pasar más de 30 minutos despierto en la noche. La evidencia sobre comida y sueño todavía es preliminar.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1017/S0007114521003597" target="_blank" rel="noopener noreferrer" title="Associations between bedtime eating or drinking, sleep duration and wake after sleep onset: findings from the American time use survey">Iao y cols., 2022 · Estudio de un momento</a></li><li><a href="https://doi.org/10.1016/j.smrv.2024.101953" target="_blank" rel="noopener noreferrer" title="Chrono-nutrition and sleep: lessons from the temporal feature of eating patterns in human studies - A systematic scoping review">Saidi y cols., 2024 · Revisión de expertos</a></li></ul></li><li class="consecuencia" data-plazo="mediano"><p class="consecuencia__sellos"><span class="sello sello--plazo">Mediano plazo · semanas o meses</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Comer lo mismo pero 4 horas más tarde aumentó el hambre y redujo el gasto de energía del día en unas 59 kcal (ensayo con 16 personas).</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1016/j.cmet.2022.09.007" target="_blank" rel="noopener noreferrer" title="Late isocaloric eating increases hunger, decreases energy expenditure, and modifies metabolic pathways in adults with overweight and obesity">Vujović y cols., 2022 · Ensayo con personas</a></li></ul></li><li class="consecuencia" data-plazo="largo"><p class="consecuencia__sellos"><span class="sello sello--plazo">Largo plazo · años</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">Comer tarde de forma habitual se asoció con 17 % más riesgo de obesidad en adultos (8 estudios).</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1093/nutrit/nuag087" target="_blank" rel="noopener noreferrer" title="Late Eating and Obesity: A Meta-Analysis of Observational Studies">Park y cols., 2026 · Metaanálisis</a></li></ul></li><li class="consecuencia" data-plazo="largo"><p class="consecuencia__sellos"><span class="sello sello--plazo">Largo plazo · años</span><span class="sello sello--moderada">Evidencia moderada</span></p><p class="consecuencia__texto">En 103 000 adultos franceses, cenar después de las 21:00 se asoció con 28 % más riesgo de enfermedad cerebrovascular (la mayoría, episodios transitorios), pero no con el riesgo cardiovascular total.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1038/s41467-023-43444-3" target="_blank" rel="noopener noreferrer" title="Dietary circadian rhythms and cardiovascular disease risk in the prospective NutriNet-Santé cohort">Palomar-Cros y cols., 2023 · Estudio de seguimiento</a></li></ul></li></ul>
+                    </div>
+                    <div class="panel-edad" role="tabpanel" id="panel-joven" aria-labelledby="edad-joven" tabindex="0">
+                        <p class="panel-edad__que">
+                            Solo lo que se estudió en su edad, sin hablar de peso, calorías ni dietas. Y si no hay
+                            estudios firmes, se lo dice.
+                        </p>
+                        <ul class="consecuencias"><li class="consecuencia" data-plazo="corto"><p class="consecuencia__sellos"><span class="sello sello--plazo">Corto plazo · horas o días</span><span class="sello sello--inicial">Evidencia inicial</span></p><p class="consecuencia__texto">En personas de 15 años o más, comer o beber en la hora previa a acostarse se asoció con más despertares durante la noche.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1017/S0007114521003597" target="_blank" rel="noopener noreferrer" title="Associations between bedtime eating or drinking, sleep duration and wake after sleep onset: findings from the American time use survey">Iao y cols., 2022 · Estudio de un momento</a></li></ul></li><li class="consecuencia" data-plazo="mediano"><p class="consecuencia__sellos"><span class="sello sello--plazo">Mediano plazo · semanas o meses</span><span class="sello sello--inicial">Evidencia inicial</span></p><p class="consecuencia__texto">En niños y adolescentes, acostarse tarde se asoció con peores hábitos de alimentación y menor rendimiento escolar, con certeza muy baja.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.24095/hpcdp.42.4.04" target="_blank" rel="noopener noreferrer" title="Sleep timing and health indicators in children and adolescents: a systematic review">Dutil y cols., 2022 · Revisión de expertos</a></li></ul></li><li class="consecuencia" data-plazo="largo"><p class="consecuencia__sellos"><span class="sello sello--plazo">Largo plazo · años</span><span class="sello sello--sinDatos">Sin evidencia suficiente</span></p><p class="consecuencia__texto">En adolescentes no hay estudios firmes sobre esto. Una revisión de 47 estudios en menores no encontró una relación clara entre comer más tarde y la salud, con certeza muy baja.</p><ul class="consecuencia__fuentes"><li><a href="https://doi.org/10.1093/nutrit/nuab079" target="_blank" rel="noopener noreferrer" title="The association between later eating rhythm and adiposity in children and adolescents: a systematic review and meta-analysis">Zou y cols., 2022 · Metaanálisis</a></li></ul></li></ul>
+                    </div>
+                    <div class="panel-edad" role="tabpanel" id="panel-nino" aria-labelledby="edad-nino" tabindex="0">
+                        <p class="panel-edad__que">
+                            No se le muestran consecuencias ni enfermedades. El adulto que lleva su perfil lee un
+                            mensaje en positivo:
+                        </p>
+                        <blockquote class="mensaje-nino">Cenar temprano le ayuda a dormir tranquilo. Lo ideal es que la cena termine unas 3 horas antes de acostarse.</blockquote>
+                        <div class="telefono telefono--chico">
+                            <img
+                                src="/buena-hora-descargas/imagenes/app-nino.jpg"
+                                width="620"
+                                height="1377"
+                                loading="lazy"
+                                alt="Perfil de un niño de 11 años en Buena Hora, llevado por un adulto: el reloj con sus tramos de comida" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ───────── Sin internet: ya es de noche ───────── -->
+            <section class="bloque privacidad" id="privacidad" data-hora="21.5" aria-labelledby="titulo-privacidad">
+                <div class="privacidad__texto">
+                    <p class="ceja">Tus datos</p>
+                    <h2 id="titulo-privacidad">Sin internet. De verdad.</h2>
+                    <p>
+                        Buena Hora no tiene el permiso de internet de Android. No es que prometa no enviar tus datos: es
+                        que no puede.
+                    </p>
+                    <ul class="lista">
+                        <li data-aparece>Tus datos se guardan cifrados en tu teléfono, y en ningún otro lugar.</li>
+                        <li data-aparece>Sin cuenta, sin correo, sin anuncios y sin analítica.</li>
+                        <li data-aparece>Puedes protegerla con un PIN de 4 números o con tu huella.</li>
+                        <li data-aparece>
+                            Exportas una copia, la restauras en otro teléfono o borras todo cuando quieras.
+                        </li>
+                        <li data-aparece>Los enlaces a los estudios se abren en tu navegador, no dentro de la app.</li>
+                    </ul>
+                    <p class="nota">
+                        Lo que sí pide: mostrar avisos, programarlos a su hora, volver a programarlos cuando el teléfono
+                        se reinicia, vibrar y usar la huella. Nada más.
+                    </p>
+                </div>
+
+                <div class="privacidad__juego">
+                    <div class="telefono telefono--noche" id="telefono-noche">
+                        <div class="telefono__estado" aria-hidden="true">
+                            <span class="telefono__senal">
+                                <svg viewBox="0 0 24 24" width="18" height="18">
+                                    <path
+                                        d="M2 9a14 14 0 0 1 20 0l-2 2a11 11 0 0 0-16 0zm4 4a8.5 8.5 0 0 1 12 0l-2 2a5.7 5.7 0 0 0-8 0zm4 4a3 3 0 0 1 4 0l-2 2z" />
+                                </svg>
+                                <svg viewBox="0 0 24 24" width="18" height="18">
+                                    <path d="M3 20h3v-5H3zm5 0h3V11H8zm5 0h3V7h-3zm5 0h3V3h-3z" />
+                                </svg>
+                            </span>
+                            <span class="telefono__avion">
+                                <svg viewBox="0 0 24 24" width="18" height="18">
+                                    <path
+                                        d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <img
+                            src="/buena-hora-descargas/imagenes/app-noche.jpg"
+                            width="620"
+                            height="1377"
+                            loading="lazy"
+                            alt="Buena Hora en modo noche: el reloj del día sobre fondo oscuro" />
+                    </div>
+                    <div class="avion">
+                        <button type="button" class="interruptor" id="modo-avion" role="switch" aria-checked="false">
+                            <span class="interruptor__perilla" aria-hidden="true"></span>
+                            Modo avión
+                        </button>
+                        <p class="avion__texto" id="modo-avion-texto" aria-live="polite">
+                            Haz la prueba: ponle el modo avión.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ───────── Descargar ───────── -->
+            <section class="bloque descargar" id="descargar" data-hora="22.5" aria-labelledby="titulo-descargar">
+                <div class="descarga" data-aparece>
+                    <img class="descarga__icono" src="/buena-hora-descargas/imagenes/icono.svg" alt="" width="84" height="84" />
+                    <h2 id="titulo-descargar">Llévala a tu teléfono</h2>
+                    <a class="boton boton--grande" href="https://github.com/Max-Power-7/buena-hora-descargas/releases/download/v0.1.1/BuenaHora-0.1.1.apk">
+                        <span class="boton__sol" aria-hidden="true"></span>
+                        Descargar para Android
+                    </a>
+                    <dl class="descarga__datos">
+                        <div>
+                            <dt>Versión</dt>
+                            <dd>0.1.1</dd>
+                        </div>
+                        <div>
+                            <dt>Peso</dt>
+                            <dd>17 MB</dd>
+                        </div>
+                        <div>
+                            <dt>Requiere</dt>
+                            <dd>Android 7.0 o superior</dd>
+                        </div>
+                        <div>
+                            <dt>Precio</dt>
+                            <dd>Gratis, sin anuncios</dd>
+                        </div>
+                    </dl>
+                    <p><a class="enlace" href="https://github.com/Max-Power-7/buena-hora-descargas/releases">Todas las versiones, en GitHub</a></p>
+                    <div class="huella">
+                        <p class="huella__titulo">
+                            Huella SHA-256 del archivo, para comprobar que se descargó completo
+                        </p>
+                        <code class="huella__valor" id="sha">6a20e3847c1777e47cb74449a043522dbdcab9dc92857afac6bf7cd1711f138c</code>
+                        <button type="button" class="atajo" id="copiar-sha" hidden>Copiar</button>
+                    </div>
+                </div>
+
+                <div class="instalar">
+                    <h3>Cómo se instala</h3>
+                    <ol class="instalar__pasos">
+                        <li data-aparece>Descarga el archivo desde tu teléfono con el botón de arriba.</li>
+                        <li data-aparece>
+                            Ábrelo. Android te pedirá permiso para instalar apps desde tu navegador: es normal en las
+                            apps que no vienen de la tienda.
+                        </li>
+                        <li data-aparece>
+                            Abre Buena Hora, cuéntale a qué hora despiertas y a qué hora duermes, y listo.
+                        </li>
+                    </ol>
+                    <p class="nota">
+                        Como no usa internet, no se actualiza sola: cuando salga una versión nueva, se instala encima y
+                        tus datos se conservan. Por ahora no está en Google Play.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ───────── Preguntas ───────── -->
+            <section class="bloque preguntas" id="preguntas" data-hora="23.5" aria-labelledby="titulo-preguntas">
+                <h2 id="titulo-preguntas">Preguntas</h2>
+                <details>
+                    <summary>¿Reemplaza a un nutricionista o a un médico?</summary>
+                    <p>
+                        No. Muestra hallazgos de estudios, con su fuente y qué tan firmes son; no diagnostica ni adapta
+                        tratamientos. Si tienes diabetes, estás embarazada o tienes otra condición de salud, tus
+                        horarios los define tu equipo de salud.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿Tengo que anotar todo lo que como?</summary>
+                    <p>
+                        No. Lo que importa aquí es la hora: un toque anota la comida. Agregar qué comiste es opcional y
+                        solo afina el resumen de la semana.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿De dónde salen las consecuencias?</summary>
+                    <p>
+                        De 39 estudios y guías de salud que la app cita uno por uno, con su enlace. Dice
+                        qué tipo de estudio es cada uno, cuánta gente participó y con qué cuidado hay que leerlo. Si
+                        nadie lo ha medido bien, también lo dice.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿Y si trabajo de noche o me levanto muy temprano?</summary>
+                    <p>
+                        La app no mide las horas del reloj, sino el tiempo desde que despiertas y el que falta para
+                        dormir. Tus tramos se acomodan a tu horario, sea cual sea.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿Desde qué edad se puede usar?</summary>
+                    <p>
+                        Desde los 15 años, con perfil propio. A los menores de 15 los lleva un adulto desde su perfil, y
+                        de ellos solo se muestran mensajes en positivo.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿Qué pasa si cambio de teléfono?</summary>
+                    <p>
+                        Exportas una copia desde la app y la restauras en el teléfono nuevo. La copia es un archivo tuyo
+                        y no va cifrada: guárdala en un lugar seguro.
+                    </p>
+                </details>
+                <details>
+                    <summary>¿Hay versión para iPhone?</summary>
+                    <p>No por ahora. Solo existe para Android.</p>
+                </details>
+            </section>
+        </main>
+
+        <footer class="pie">
+            <p class="pie__aviso">Información educativa basada en estudios: no es un diagnóstico ni reemplaza a tu médico.</p>
+            <p>Idea y desarrollo: <a href="https://portafolio-jean-paul.onrender.com/">Jean Paul Luna Flores</a> · Con la ayuda de Claude Code · Claude Fable 5.2</p>
+            <p>
+                Letras Fraunces y Manrope, con licencia SIL Open Font License. Esta página no usa cookies, anuncios ni
+                rastreadores. © 2026
+            </p>
+        </footer>
+    </body>
+</html>

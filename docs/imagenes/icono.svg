@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <!-- El ícono de la app (tool/icono_test.dart): el reloj de 24 horas con el sueño, los tres tramos de comida y el sol. -->
+    <rect width="512" height="512" rx="112" fill="#16293a" />
+    <g fill="none" stroke-linecap="round">
+        <circle cx="256" cy="256" r="153.6" stroke="#ffffff" stroke-opacity=".15" stroke-width="46" />
+        <path d="M295.75 404.37A153.6 153.6 0 0 1 107.63 216.25" stroke="#45659a" stroke-width="46" />
+        <path d="M114.09 197.22A153.6 153.6 0 0 1 147.39 147.39" stroke="#5ec4e8" stroke-width="58" />
+        <path d="M256 102.4A153.6 153.6 0 0 1 349.5 134.14" stroke="#5ec4e8" stroke-width="58" />
+        <path d="M408.29 276.05A153.6 153.6 0 0 1 389.02 332.8" stroke="#5ec4e8" stroke-width="58" />
+    </g>
+    <circle cx="256" cy="256" r="46" fill="#f2b14a" />
+</svg>
